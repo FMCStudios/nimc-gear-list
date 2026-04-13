@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOT IN MY CITY — Podcast Gear List</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0D0D0D;
+    --red: #E03413;
+    --copper: #B45F34;
+    --offwhite: #F0EBE1;
+    --grey: #3E3E3E;
+    --mid: #888880;
+    --olive: #556B2F;
+    --border: rgba(240,235,225,0.08);
+    --border2: rgba(240,235,225,0.18);
+  }
+  body {
+    font-family: 'Avenir Next', 'Avenir', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--black);
+    color: var(--offwhite);
+    line-height: 1.6;
+  }
+  .page { max-width: 960px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+  /* Header */
+  .header { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 0.5px solid var(--border2); }
+  .header-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+  .fmc-badge { display: flex; align-items: center; gap: 10px; }
+  .fmc-name { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--mid); text-transform: uppercase; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 10px; padding: 3px 10px; border-radius: 20px; border: 0.5px solid var(--border2); color: var(--mid); letter-spacing: 0.04em; }
+  .badge.red { border-color: rgba(224,52,19,0.4); color: var(--red); }
+
+  .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  h1 { font-size: 36px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.1; margin-bottom: 8px; }
+  h1 span { color: var(--red); }
+  .sub { font-size: 13px; color: var(--mid); margin-top: 8px; }
+
+  /* Summary bar */
+  .summary-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.5rem; }
+  .summary-pill { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 5px 14px; border-radius: 20px; border: 0.5px solid var(--border2); color: var(--offwhite); }
+  .summary-pill span { color: var(--red); }
+
+  /* Section label */
+  .section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--border2); }
+
+  /* Gear card */
+  .gear-section { margin-bottom: 3rem; }
+  .gear-card {
+    background: rgba(240,235,225,0.03);
+    border: 0.5px solid var(--border2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .card-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 0.5px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .card-header-left { flex: 1; min-width: 0; }
+  .card-number {
+    display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; background: rgba(224,52,19,0.12); color: var(--red);
+    border-radius: 3px; padding: 2px 8px; margin-bottom: 6px;
+  }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--offwhite); line-height: 1.35; margin-bottom: 0; }
+  .card-header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+  .card-price { font-size: 18px; font-weight: 800; color: var(--offwhite); letter-spacing: 0.02em; }
+  .card-qty { font-size: 11px; color: var(--mid); letter-spacing: 0.06em; }
+  .card-total { font-size: 11px; color: var(--copper); font-weight: 600; letter-spacing: 0.04em; }
+
+  /* Info grid */
+  .card-body { padding: 1.25rem 1.5rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  @media(max-width: 640px){ .card-body { grid-template-columns: 1fr; } }
+  .info-block {}
+  .info-block-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-bottom: 6px; }
+  .info-block-text { font-size: 13px; color: rgba(240,235,225,0.75); line-height: 1.65; }
+
+  /* CTA */
+  .card-cta { padding: 1rem 1.5rem; border-top: 0.5px solid var(--border); background: rgba(240,235,225,0.02); }
+  .buy-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--offwhite); background: var(--red); border: none; border-radius: 5px;
+    padding: 9px 18px; text-decoration: none; cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .buy-btn:hover { background: #c22d0f; }
+  .buy-btn svg { flex-shrink: 0; }
+
+  /* Bundle note */
+  .bundle-note { background: rgba(180,95,52,0.08); border: 0.5px solid rgba(180,95,52,0.3); border-left: 3px solid var(--copper); border-radius: 6px; padding: 0.9rem 1.1rem; margin-bottom: 1rem; }
+  .bundle-note p { font-size: 12px; color: rgba(240,235,225,0.75); margin: 0; line-height: 1.6; }
+  .bundle-note strong { color: var(--copper); }
+
+  /* Totals */
+  .totals-block { background: rgba(240,235,225,0.03); border: 0.5px solid var(--border2); border-radius: 10px; padding: 1.25rem 1.5rem; }
+  .total-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; color: rgba(240,235,225,0.65); }
+  .total-row:last-child { border-bottom: none; font-size: 16px; font-weight: 800; color: var(--offwhite); padding-top: 12px; margin-top: 4px; }
+  .total-row:last-child span { color: var(--red); }
+
+  /* Footer */
+  .footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .footer span { font-size: 11px; color: var(--mid); letter-spacing: 0.04em; }
+  .footer .tagline { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="fmc-badge">
+        <span class="fmc-name">Ferguson Media Collective</span>
+      </div>
+      <div class="badge-row">
+        <span class="badge">Client: Not In My City</span>
+        <span class="badge red">Podcast Setup</span>
+      </div>
+    </div>
+    <div class="eyebrow">Gear List</div>
+    <h1>Not In <span>My City</span></h1>
+    <p class="sub">Curated podcast production gear — everything you need to launch with a professional sound. Click any item to purchase on Amazon.</p>
+    <div class="summary-bar">
+      <div class="summary-pill"><span>3</span> item types</div>
+      <div class="summary-pill"><span>7</span> units total</div>
+      <div class="summary-pill">Prepared by FMC Studios</div>
+    </div>
+  </div>
+
+  <!-- AUDIO INTERFACE -->
+  <div class="gear-section">
+    <div class="section-label">Recording Hub</div>
+
+    <div class="gear-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-number">Item 01</div>
+          <div class="card-title">Zoom H5studio Handy Recorder<br/>with 32-Bit Float & USB Audio Interface</div>
+        </div>
+        <div class="card-header-right">
+          <div class="card-price">$484.90</div>
+          <div class="card-qty">Qty: 1</div>
+          <div class="card-total">Total: $484.90</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="info-block">
+          <div class="info-block-label">What It Is</div>
+          <div class="info-block-text">A professional portable audio recorder and USB audio interface in one. It's the brain of your recording setup — everything plugs into it.</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">What It Does</div>
+          <div class="info-block-text">Captures audio from up to 4 microphones simultaneously at broadcast quality. Records directly to SD card or streams straight into your computer for live recording sessions.</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Why This One</div>
+          <div class="info-block-text">32-bit float recording means it's virtually impossible to clip or distort your audio — even if someone gets loud. Built-in limiters and F-Series preamps mean clean, professional sound without needing additional gear.</div>
+        </div>
+      </div>
+      <div class="card-cta">
+        <a class="buy-btn" href="https://www.amazon.ca/Zoom-Recording-Microphone-Interface-Filmmakers/dp/B0DZXF4RKR/" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Buy on Amazon
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MICROPHONES -->
+  <div class="gear-section">
+    <div class="section-label">Microphones</div>
+
+    <div class="bundle-note">
+      <p><strong>Bundle note:</strong> This listing includes the RØDE PodMic + a 10ft XLR cable per unit. You're getting both in one order — no need to source cables separately.</p>
+    </div>
+
+    <div class="gear-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-number">Item 02</div>
+          <div class="card-title">RØDE PodMic Dynamic Broadcast Microphone<br/>+ Digiflex 10ft XLR Cable Bundle</div>
+        </div>
+        <div class="card-header-right">
+          <div class="card-price">$155.99</div>
+          <div class="card-qty">Qty: 4</div>
+          <div class="card-total">Total: $623.96</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="info-block">
+          <div class="info-block-label">What It Is</div>
+          <div class="info-block-text">A broadcast-grade dynamic microphone purpose-built for podcasting. Industry standard in professional studios and top-tier podcast setups worldwide.</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">What It Does</div>
+          <div class="info-block-text">Captures rich, full-bodied voice audio with a tight cardioid pickup pattern — meaning it grabs sound from in front and rejects background noise from the room. Built-in pop filter and shock mount keep the audio clean.</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Why This One</div>
+          <div class="info-block-text">RØDE is the gold standard for podcast microphones at this price point. Optimized to pair directly with the Zoom H5studio. Four units gives every host and guest their own dedicated mic — no sharing, no compromise.</div>
+        </div>
+      </div>
+      <div class="card-cta">
+        <a class="buy-btn" href="https://www.amazon.ca/Cardioid-Podcasting-Microphone-Digiflex-Performance/dp/B0B33LFJWW/" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Buy on Amazon (×4)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORAGE -->
+  <div class="gear-section">
+    <div class="section-label">Storage</div>
+
+    <div class="gear-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-number">Item 03</div>
+          <div class="card-title">SanDisk 128GB Extreme PRO SDXC<br/>UHS-I Memory Card (V30, U3, C10)</div>
+        </div>
+        <div class="card-header-right">
+          <div class="card-price">~$30–35</div>
+          <div class="card-qty">Qty: 2</div>
+          <div class="card-total">Total: ~$65</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="info-block">
+          <div class="info-block-label">What It Is</div>
+          <div class="info-block-text">High-speed SD card for local recording storage. Slots directly into the Zoom H5studio to capture sessions without needing a connected computer.</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">What It Does</div>
+          <div class="info-block-text">Stores all recorded audio locally on the recorder. Two cards gives you an active card in the unit and a backup — never lose a session to a full card mid-episode.</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Why This One</div>
+          <div class="info-block-text">SanDisk Extreme PRO is rated for sustained high-speed write speeds (V30/U3) — essential for recording multi-track audio without dropouts. 128GB gives you dozens of hours of uncompressed WAV recording headroom.</div>
+        </div>
+      </div>
+      <div class="card-cta">
+        <a class="buy-btn" href="https://www.amazon.ca/SanDisk-128GB-Extreme-UHS-I-Memory/dp/B09X7FXHVJ/" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Buy on Amazon (×2)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Totals -->
+  <div class="gear-section">
+    <div class="section-label">Estimated Investment</div>
+    <div class="totals-block">
+      <div class="total-row"><span>Zoom H5studio (×1)</span><span>$484.90</span></div>
+      <div class="total-row"><span>RØDE PodMic + Cable Bundle (×4)</span><span>$623.96</span></div>
+      <div class="total-row"><span>SanDisk 128GB SD Card (×2)</span><span>~$65.00</span></div>
+      <div class="total-row"><span>Estimated Total</span><span>~$1,173.86</span></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>Ferguson Media Collective — Not In My City Podcast Setup</span>
+    <span class="tagline">Together We Win</span>
+  </div>
+
+</div>
+</body>
+</html>
